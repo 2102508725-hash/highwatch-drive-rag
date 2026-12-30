@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0a10">
+    <title>Highwatch AI — Your Drive, Your Knowledge</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-mark">H</div>
+                <div>
+                    <div class="brand-name">highwatch<span>.</span></div>
+                    <div class="brand-caption">PERSONAL KNOWLEDGE AI</div>
+                </div>
+            </div>
+
+            <button class="new-chat" id="newChatBtn">
+                <span>＋</span> New conversation
+            </button>
+
+            <div class="side-label">WORKSPACE</div>
+            <button class="nav-item active" data-view="chat">
+                <span>◈</span> AI Assistant
+            </button>
+            <button class="nav-item" data-view="documents">
+                <span>▤</span> Document library
+            </button>
+
+            <div class="side-label history-label">RECENT CONVERSATIONS</div>
+            <div class="history-list" id="historyList">
+                <div class="history-empty">Your conversations will appear here.</div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="connection-indicator">
+                    <span class="status-dot" id="healthDot"></span>
+                    <div>
+                        <div class="connection-title" id="healthText">Checking connection...</div>
+                        <div class="connection-subtitle">Local AI engine</div>
+                    </div>
+                </div>
+                <div class="profile">
+                    <div class="avatar">H</div>
+                    <div>
+                        <div class="profile-name">Highwatch Workspace</div>
+                        <div class="profile-plan">Personal knowledge base</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu" id="menuBtn">☰</button>
+                    <div>
+                        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageName">AI Assistant</strong></div>
+                        <div class="topbar-subtitle">Your documents. One intelligent workspace.</div>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="engine-pill"><span class="status-dot"></span> LOCAL AI</span>
+                    <button class="sync-button" id="syncBtn"><span>↻</span> Sync Drive</button>
+                </div>
+            </header>
+
+            <section class="chat-view" id="chatView">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-orb"><span>✳</span></div>
+                    <div class="eyebrow">YOUR PERSONAL KNOWLEDGE ASSISTANT</div>
+                    <h1>Your Drive,<br><span>understood.</span></h1>
+                    <p>Ask questions across your documents. Get clear answers grounded in your own knowledge, with sources you can trace.</p>
+
+                    <div class="suggestion-grid">
+                        <button class="suggestion" data-question="What is the refund policy?">
+                            <span class="suggestion-icon">↗</span>
+                            <strong>Understand policies</strong>
+                            <small>What is the refund policy?</small>
+                        </button>
+                        <button class="suggestion" data-question="Summarize the employee handbook.">
+                            <span class="suggestion-icon">▤</span>
+                            <strong>Summarize documents</strong>
+                            <small>Summarize the employee handbook.</small>
+                        </button>
+                        <button class="suggestion" data-question="What are the IT security requirements?">
+                            <span class="suggestion-icon">⌘</span>
+                            <strong>Find key information</strong>
+                            <small>What are the IT security requirements?</small>
+                        </button>
+                        <button class="suggestion" data-question="What are the travel expense rules?">
+                            <span class="suggestion-icon">⌖</span>
+                            <strong>Explore your knowledge</strong>
+                            <small>What are the travel expense rules?</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="messages" id="messages"></div>
+
+                <div class="composer-wrap">
+                    <div class="composer">
+                        <textarea id="questionInput" rows="1" placeholder="Ask anything about your Drive documents..."></textarea>
+                        <div class="composer-bottom">
+                            <div class="composer-hint"><span>✦</span> Answers grounded in your documents</div>
+                            <button id="sendBtn" class="send-button" aria-label="Send message">↑</button>
+                        </div>
+                    </div>
+                    <div class="disclaimer">Highwatch can make mistakes. Verify important information with the original documents.</div>
+                </div>
+            </section>
+
+            <section class="documents-view hidden" id="documentsView">
+                <div class="documents-heading">
+                    <div>
+                        <div class="eyebrow">YOUR KNOWLEDGE BASE</div>
+                        <h1>Document library<span>.</span></h1>
+                        <p>Your connected Drive knowledge, organized in one place.</p>
+                    </div>
+                    <button class="sync-button" id="syncBtnSecondary">↻ Sync documents</button>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><span>DRIVE FILES</span><strong id="fileCount">—</strong><small>Files discovered during last sync</small></div>
+                    <div class="stat-card"><span>DOCUMENTS INDEXED</span><strong id="indexedCount">—</strong><small>Readable documents processed</small></div>
+                    <div class="stat-card"><span>KNOWLEDGE CHUNKS</span><strong id="chunkCount">—</strong><small>Searchable text segments</small></div>
+                </div>
+                <div class="library-card">
+                    <div class="library-title"><div><h3>Connected knowledge</h3><p>Documents indexed from your Google Drive folder</p></div><span class="library-tag">GOOGLE DRIVE</span></div>
+                    <div class="empty-library"><div class="empty-icon">▤</div><strong>Document details appear after syncing</strong><p>Sync your Drive to process the latest documents and rebuild your searchable knowledge base.</p><button class="sync-button" id="emptySyncBtn">↻ Sync Google Drive</button></div>
+                </div>
+            </section>
+
+            <div class="toast" id="toast"></div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

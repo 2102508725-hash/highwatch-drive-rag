@@ -1,4 +1,7 @@
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from app.api.routes import router
 
 
@@ -10,11 +13,10 @@ app = FastAPI(
 
 app.include_router(router)
 
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
-@app.get("/")
+
+@app.get("/", include_in_schema=False)
 def root():
-    return {
-        "message": "Welcome to Highwatch Drive RAG API",
-        "docs": "/docs",
-        "health": "/health"
-    }
+    return FileResponse(FRONTEND_DIR / "index.html")
