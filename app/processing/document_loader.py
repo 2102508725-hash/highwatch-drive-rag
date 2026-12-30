@@ -29,7 +29,7 @@ def load_txt(file_path):
     return ""
 
 
-def load_document(file_path):
+def load_document(file_path, drive_metadata=None):
     file_path = Path(file_path)
     extension = file_path.suffix.lower()
 
@@ -46,11 +46,9 @@ def load_document(file_path):
         print(f"Skipping empty or unreadable file: {file_path.name}")
         return None
 
-    # Our downloaded filenames follow: GoogleDriveID_original_name
-    doc_id, separator, original_name = file_path.name.partition("_")
-
-    if separator and len(doc_id) > 20:
-        file_name = original_name
+    if drive_metadata:
+        doc_id = drive_metadata["doc_id"]
+        file_name = drive_metadata["file_name"]
     else:
         doc_id = file_path.stem
         file_name = file_path.name
@@ -63,15 +61,22 @@ def load_document(file_path):
     }
 
 
-def load_all_documents(directory="data/documents"):
+def load_all_documents(directory="data/documents", drive_metadata=None):
     directory = Path(directory)
     documents = []
+
+    metadata_by_path = {}
+
+    for item in drive_metadata or []:
+        local_path = Path(item["local_path"]).resolve()
+        metadata_by_path[local_path] = item
 
     for file_path in directory.iterdir():
         if not file_path.is_file():
             continue
 
-        document = load_document(file_path)
+        metadata = metadata_by_path.get(file_path.resolve())
+        document = load_document(file_path, metadata)
 
         if document:
             documents.append(document)

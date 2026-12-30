@@ -32,7 +32,7 @@ def sync_drive():
     try:
         downloaded = sync_google_drive()
 
-        documents = load_all_documents()
+        documents = load_all_documents(drive_metadata=downloaded)
 
         if not documents:
             raise HTTPException(
